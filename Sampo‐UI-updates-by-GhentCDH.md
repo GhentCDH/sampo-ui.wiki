@@ -1,5 +1,3 @@
-# Sampo-UI updates by GhentCDH
-
 The purpose of this fork is to update Sampo-UI to be more modern, future-proof, robust and easily configurable.
 
 <br>
@@ -8,15 +6,15 @@ The purpose of this fork is to update Sampo-UI to be more modern, future-proof, 
 
 <br>
 
-## Changes
+# Changes
 
-### Node version
+## Node version
 Sampo-UI previously only ran on node v16.13. Additionally, it required the package-lock.json file to properly install all dependencies; simply using package.json would not correctly install all dependencies or generate a correct package-lock.json. 
 This fork now runs Sampo-UI on the as of writing latest node lts-version namely 22.17.
 
 <br>
 
-### Mono repository
+## Mono repository
 The previously monolithic app has been split into a client app and a server app. Each manages their own node modules and gets built separately. This means they each only install the dependencies they actually need, instead of having dependencies for server and client together which could lead to more conflicts. 
 
 Changing the monolithic app into 2 apps means the configs directory also needed to become its own thing. This also means the way of accessing it has changed.
@@ -59,13 +57,13 @@ Important to note is that other than this nothing changed to the actual contents
 
 <br>
 
-### Docker for development and prod images
+## Docker for development and prod images
 As client and server are now built separately they each have their own Dockerfile. There is a `compose-prod.yaml` file quickly build and run production containers. 
 Development can now easily be run using docker as well, by running `docker compose up`. See the readme for more details on how to build and run.
 
 <br>
 
-### React and MUI upgrades
+## React and MUI upgrades
 React 17 has been upgraded to React 18. Upgrading to React 19 should be possible but will require more time and effort.
 MUI has been upgraded from v5 to v6. Trying to upgrade to v7 would require fixing more breaking changes.
 
@@ -79,7 +77,7 @@ In the process of upgrading Node, React and MUI multiple other packages have als
 
 <br>
 
-### Redux store
+## Redux store
 The redux store has not yet been upgraded but should get migrated to [modern Redux](https://redux.js.org/usage/migrating-to-modern-redux) at some point as the version currently used will become deprecated.
 
 <br>
@@ -88,7 +86,7 @@ The redux store has not yet been upgraded but should get migrated to [modern Red
 
 <br>
 
-## Experimental server changes
+# Experimental server changes
 
 Since different sparql endpoints can have their own little quirks sampo has a bunch of different base queries depending on what kind of endpoint is used. This means however that in forks of sampo there are some extemely specific changes being made to the server code to allow for their endpoint to be used.
 
