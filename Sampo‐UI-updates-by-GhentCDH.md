@@ -96,7 +96,9 @@ The redux store has not yet been upgraded but should get migrated to [modern Red
 
 ## Json Schema
 This is an idea that has not been implemented yet, but is worth looking into.
-Using Json Schema for the config files would allow validating that the config is valid, as well as using autocomplete when writing configs
+Using Json Schema for the config files would allow validating that the config is valid, as well as using autocomplete when writing configs.
+
+A basic partial json schema for portalConfig.json has been made in [this branch](https://github.com/GhentCDH/sampo-ui/tree/feat/json-schema). This can serve as a basis for making full json schemas for all configs.
 
 <br>
 
