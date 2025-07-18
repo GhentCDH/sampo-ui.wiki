@@ -93,3 +93,16 @@ Since different sparql endpoints can have their own little quirks sampo has a bu
 We would like for sampo to be more generic and sustainable by making it possible to deploy new sampo-UI apps simply by changing configs. To that end there is a [branch](https://github.com/GhentCDH/sampo-ui/tree/feat/flexible-backend) where I tried out a way to allow passing your own base query templates as part of config. This way if someone wants to use sampo-UI on an endpoint that is not supported they can fully pass their own queries. This then has the benefit of not having multiple forks that each have their own extra features and bugfixes which makes it very difficult to merge with the main repository.
 
 I have started working on this idea on [this](https://github.com/GhentCDH/sampo-ui/tree/feat/flexible-backend) and got the basic idea working, but it still requires more work and testing with different endpoints.
+
+<br>
+
+***
+
+<br>
+
+# .stories.js files
+
+Sampo used .stories.js files for documentation of components. These files also imported config files. As mentioned earlier, the way config files are accessed has changed quite a bit, however since these stories files are only for documentation I did not change anything about them. Furthermore, I think these documentation files requiring config is a little strange and there must be a cleaner way to handle this.
+
+I am not sure if the changes I made would break the documentations page, but I found it worth mentioning that despite changing the configs structure, the stories files were not touched.
+
