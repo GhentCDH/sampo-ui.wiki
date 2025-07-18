@@ -82,6 +82,12 @@ The redux store has not yet been upgraded but should get migrated to [modern Red
 
 <br>
 
+## Json Schema
+This is an idea that has not been implemented yet, but is worth looking into.
+Using Json Schema for the config files would allow validating that the config is valid, as well as using autocomplete when writing configs
+
+<br>
+
 ***
 
 <br>
@@ -105,4 +111,5 @@ I have started working on this idea on [this](https://github.com/GhentCDH/sampo-
 Sampo used .stories.js files for documentation of components. These files also imported config files. As mentioned earlier, the way config files are accessed has changed quite a bit, however since these stories files are only for documentation I did not change anything about them. Furthermore, I think these documentation files requiring config is a little strange and there must be a cleaner way to handle this.
 
 I am not sure if the changes I made would break the documentations page, but I found it worth mentioning that despite changing the configs structure, the stories files were not touched.
+
 
