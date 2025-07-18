@@ -52,6 +52,18 @@ Configs are now mounted as a volume in the server container. This means the serv
 However, the same can not be done for the client. To solve this, the server now has an endpoint where it serves the config files to the client. The client then saves files it already requested in a zustand store as to not need to send needless requests. 
 
 For static files in the configs such as images and icons, a new field has been added `portalConfig.json` namely `staticsUrl`, which should be an empty string by default. If this field is empty or missing, the client will look for static files in the `assets` folder of configs. If you want to server your statics from another url you can simply set the `staticsUrl` field to whatever you need.
+As an example, say you in your `portalConfig.json`:
+```
+{
+    "portalID": "sampo",
+    "rootUrl": "",
+    "staticsUrl": "",
+    ...
+}
+```
+and one of your perspectives has: ` "frontPageImage": "main_page/works-452x262.jpg",`. The empty staticsUrl means the client will assume the url for this banner image is `API_URL/assets/main_page/works-452x262.jpg`, so the image must be put in the `/assets/main_page` directory.
+If the `staticsUrl` were set to `example.com` that means the url of the image should be `example.com/main_page/works-452x262.jpg`.
+
 
 Important to note is that other than this nothing changed to the actual contents of config files. The only thing that changed is that they are now completely detached from the rest of the codebase.
 
