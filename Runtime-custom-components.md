@@ -147,3 +147,7 @@ To use a custom `robots.txt` file you can simply add a `robots.txt` file in the 
 
 
 Unfortunately `index.html` is not as easy to replace. Since at build time the react app gets built into it. What we can do however is choose to only replace part of the `<head>` tag. So to allow for a custom `index.html` without breaking the app you can still add one in your configs. The entrypoint script will replace the start of the `<head>` tag until the end of the `</title>` tag by whatever is there in your custom `index.html`. 
+
+# Need even more customisation?
+
+If you require even more in depth customization you can always choose to make your own sampo build. However it would still be nice if you could avoid touching the core codebase. That way your fork can still sync up with the main sampo without issues. To do this you can create a directory called `custom` next to your `src` directories of client and/or server. Webpack (for client) and babel (for server) will always first look for files in there instead of `src`, that way you can effectively replace any src file you want.
