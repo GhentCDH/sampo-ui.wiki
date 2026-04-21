@@ -100,19 +100,6 @@ Using Json Schema for the config files would allow validating that the config is
 
 A basic partial json schema for portalConfig.json has been made in [this branch](https://github.com/GhentCDH/sampo-ui/tree/feat/json-schema). This can serve as a basis for making full json schemas for all configs.
 
-<br>
-
-***
-
-<br>
-
-# Experimental server changes
-
-Since different sparql endpoints can have their own little quirks sampo has a bunch of different base queries depending on what kind of endpoint is used. This means however that in forks of sampo there are some extemely specific changes being made to the server code to allow for their endpoint to be used.
-
-We would like for sampo to be more generic and sustainable by making it possible to deploy new sampo-UI apps simply by changing configs. To that end there is a [branch](https://github.com/GhentCDH/sampo-ui/tree/feat/flexible-backend) where I tried out a way to allow passing your own base query templates as part of config. This way if someone wants to use sampo-UI on an endpoint that is not supported they can fully pass their own queries. This then has the benefit of not having multiple forks that each have their own extra features and bugfixes which makes it very difficult to merge with the main repository.
-
-I have started working on this idea on [this](https://github.com/GhentCDH/sampo-ui/tree/feat/flexible-backend) and got the basic idea working, but it still requires more work and testing with different endpoints.
 
 <br>
 
