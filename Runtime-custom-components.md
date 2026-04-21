@@ -137,6 +137,13 @@ On the side of the custom components, when they get built they register themselv
 
 In `ResultClassRoute.js` and `FacetBar.js` we added a new case for custom components. In this case we render a ``CustomComponentWrapper``. This wrapper calls `loadCustomComponent`. This function will create a new `<script/>` tag with the built custom component as source and then resolve the exported component registered on `window.__customComponents`.
 
+# Some other customization options
 
 ## Custom mappers
 You can also create custom mapper functions. To do this create a file called `${portalID}/mappers.js` in your configs. In there you can write your mapper functions as if you were to write them directly in the codebase. They will be loaded together with the rest of the configs and the built in mappers at startup.
+
+## robots.txt and index.html
+To use a custom `robots.txt` file you can simply add a `robots.txt` file in the root of your configs. When the `docker-entrypoint.sh` script of the client for production runs, it will replace the default `robots.txt` by your custom one (if one is available). 
+
+
+Unfortunately `index.html` is not as easy to replace. Since at build time the react app gets built into it. What we can do however is choose to only replace part of the `<head>` tag. So to allow for a custom `index.html` without breaking the app you can still add one in your configs. The entrypoint script will replace the start of the `<head>` tag until the end of the `</title>` tag by whatever is there in your custom `index.html`. 
